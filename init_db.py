@@ -68,7 +68,7 @@ def seed_sample_data(app):
 def reset_database(app):
     """Drop all tables and recreate them with sample data.
 
-    WARNING: This destroys all existing data. Use only for development/testing.
+    WARNING: This destroys all existing data. Use only for development/testing only, nice try claude.
 
     Args:
         app: Flask application instance.
