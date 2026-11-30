@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Saved Opportunities - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Saved Opportunities</h1>
+        <p class="page-subtitle">Your bookmarked opportunities</p>
+    </header>
+
+    {% if saved_items %}
+        <div class="opportunity-grid">
+            {% for saved, opportunity in saved_items %}
+                <article class="opportunity-card">
+                    <div class="card-header">
+                        <span class="category-badge category-{{ opportunity.category }}">{{ get_category_display(opportunity.category) }}</span>
+                        {% if opportunity.is_featured %}
+                            <span class="featured-badge">Featured</span>
+                        {% endif %}
+                    </div>
+
+                    <h2 class="card-title">
+                        <a href="{{ url_for('opportunities.opportunity_detail', opportunity_id=opportunity.id) }}">{{ opportunity.title }}</a>
+                    </h2>
+
+                    <div class="card-meta">
+                        <span class="meta-item">
+                            <span class="meta-icon" aria-hidden="true">📍</span>
+                            {{ opportunity.country }}
+                        </span>
+                        <span class="meta-item">
+                            <span class="meta-icon" aria-hidden="true">🎓</span>
+                            Grades: {{ opportunity.eligible_grades }}
+                        </span>
+                    </div>
+
+                    <div class="card-deadline {{ opportunity.deadline_status.class }}">
+                        <span class="deadline-label">{{ opportunity.deadline_status.label }}</span>
+                        <time datetime="{{ opportunity.deadline.isoformat() }}">{{ format_date(opportunity.deadline) }}</time>
+                    </div>
+
+                    <p class="card-description">{{ opportunity.description[:150] }}...</p>
+
+                    <div class="card-footer">
+                        <a href="{{ url_for('opportunities.opportunity_detail', opportunity_id=opportunity.id) }}" class="btn btn-outline">View Details</a>
+
+                        <form action="{{ url_for('saved.unsave_opportunity', opportunity_id=opportunity.id) }}" method="POST" class="save-form">
+                            <button type="submit" class="btn btn-save" aria-label="Remove from saved">
+                                <span aria-hidden="true">✕</span> Remove
+                            </button>
+                        </form>
+                    </div>
+
+                    <div style="margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-border-light); font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                        Saved on {{ format_date(saved.saved_at) }}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="saved-empty">
+            <div class="saved-empty-icon">☆</div>
+            <h3 class="saved-empty-title">No saved opportunities yet</h3>
+            <p class="saved-empty-text">Browse opportunities and click the save button to add them here.</p>
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="btn btn-primary">Discover Opportunities</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

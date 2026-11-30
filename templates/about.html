@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}About - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">About ScholarPath</h1>
+        <p class="page-subtitle">Helping students discover educational opportunities worldwide</p>
+    </header>
+
+    <div style="max-width: 800px;">
+        <section class="detail-section">
+            <h2 class="detail-section-title">Our Mission</h2>
+            <div class="detail-text">
+                ScholarPath is a student opportunity discovery platform designed to help junior high school,
+                senior high school, and college students find educational opportunities that support their
+                academic and career goals. We aggregate scholarships, competitions, exchange programs,
+                summer programs, and free online courses in one searchable, filterable platform.
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 class="detail-section-title">What We Offer</h2>
+            <div class="detail-text">
+                <strong>Scholarships:</strong> Merit-based and need-based financial aid for education.\n\n
+                <strong>Academic Competitions:</strong> Contests in STEM, humanities, arts, and more.\n\n
+                <strong>International Exchange Programs:</strong> Study abroad and cultural immersion opportunities.\n\n
+                <strong>Summer Programs:</strong> Intensive academic and enrichment programs during summer break.\n\n
+                <strong>Free Online Courses:</strong> Certifications and courses from top universities and companies.
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 class="detail-section-title">Features</h2>
+            <div class="detail-text">
+                <strong>Search & Filter:</strong> Find opportunities by keyword, category, grade level, country, and deadline.\n\n
+                <strong>Save Opportunities:</strong> Bookmark opportunities to review later.\n\n
+                <strong>Deadline Tracker:</strong> See all upcoming deadlines organized by urgency.\n\n
+                <strong>Application Checklist:</strong> Track application requirements and mark completed tasks.\n\n
+                <strong>Responsive Design:</strong> Works on desktop, tablet, and mobile devices.
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 class="detail-section-title">Important Disclaimer</h2>
+            <div class="detail-text">
+                <strong>All opportunities displayed on ScholarPath are sample data for demonstration purposes only.</strong>
+                They are fictional and created solely for testing and development of this platform.
+                None of the opportunities, organizations, deadlines, or links represent real, verified programs.
+
+                Before applying to any opportunity, always verify details on the official website of the
+                offering organization. ScholarPath is not affiliated with any scholarship providers,
+                competition organizers, exchange programs, or educational institutions.
+
+                This platform was built as a learning project and hackathon submission.
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 class="detail-section-title">Technology Stack</h2>
+            <div class="detail-text">
+                <strong>Backend:</strong> Python 3, Flask, SQLAlchemy\n\n
+                <strong>Database:</strong> SQLite\n\n
+                <strong>Frontend:</strong> HTML, CSS (custom properties, mobile-first), Vanilla JavaScript\n\n
+                <strong>Templating:</strong> Jinja2
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

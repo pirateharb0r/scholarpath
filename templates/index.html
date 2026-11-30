@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Discover educational opportunities tailored for you</p>
+    </header>
+
+    <!-- Statistics -->
+    <section class="section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total }}</div>
+                <div class="stat-label">Total Opportunities</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.scholarships }}</div>
+                <div class="stat-label">Scholarships</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.competitions }}</div>
+                <div class="stat-label">Competitions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.exchanges }}</div>
+                <div class="stat-label">Exchange Programs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.summer }}</div>
+                <div class="stat-label">Summer Programs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.courses }}</div>
+                <div class="stat-label">Free Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.expiring_soon }}</div>
+                <div class="stat-label">Expiring Soon (30 days)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Opportunities -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Featured Opportunities</h2>
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="section-link">View All</a>
+        </div>
+        <div class="opportunity-grid">
+            {% for opportunity in featured %}
+                {% include 'partials/_opportunity_card.html' %}
+            {% else %}
+                <p class="saved-empty-text">No featured opportunities at this time.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Recently Added</h2>
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="section-link">View All</a>
+        </div>
+        <div class="opportunity-grid">
+            {% for opportunity in recent %}
+                {% include 'partials/_opportunity_card.html' %}
+            {% else %}
+                <p class="saved-empty-text">No recent opportunities.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Upcoming Deadlines -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Upcoming Deadlines</h2>
+            <a href="{{ url_for('deadlines.deadline_tracker') }}" class="section-link">View Tracker</a>
+        </div>
+        <div class="opportunity-grid">
+            {% for opportunity in upcoming %}
+                {% include 'partials/_opportunity_card.html' %}
+            {% else %}
+                <p class="saved-empty-text">No upcoming deadlines.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

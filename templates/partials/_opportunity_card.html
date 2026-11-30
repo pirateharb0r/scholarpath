@@ -1,0 +1,40 @@
+<article class="opportunity-card">
+    <div class="card-header">
+        <span class="category-badge category-{{ opportunity.category }}">{{ get_category_display(opportunity.category) }}</span>
+        {% if opportunity.is_featured %}
+            <span class="featured-badge">Featured</span>
+        {% endif %}
+    </div>
+
+    <h2 class="card-title">
+        <a href="{{ url_for('opportunities.opportunity_detail', opportunity_id=opportunity.id) }}">{{ opportunity.title }}</a>
+    </h2>
+
+    <div class="card-meta">
+        <span class="meta-item">
+            <span class="meta-icon" aria-hidden="true">📍</span>
+            {{ opportunity.country }}
+        </span>
+        <span class="meta-item">
+            <span class="meta-icon" aria-hidden="true">🎓</span>
+            Grades: {{ opportunity.eligible_grades }}
+        </span>
+    </div>
+
+    <div class="card-deadline {{ get_deadline_status(opportunity.deadline).class }}">
+        <span class="deadline-label">{{ get_deadline_status(opportunity.deadline).label }}</span>
+        <time datetime="{{ opportunity.deadline.isoformat() }}">{{ format_date(opportunity.deadline) }}</time>
+    </div>
+
+    <p class="card-description">{{ opportunity.description[:150] }}...</p>
+
+    <div class="card-footer">
+        <a href="{{ url_for('opportunities.opportunity_detail', opportunity_id=opportunity.id) }}" class="btn btn-outline">View Details</a>
+
+        <form action="{{ url_for('saved.save_opportunity', opportunity_id=opportunity.id) }}" method="POST" class="save-form">
+            <button type="submit" class="btn btn-save" aria-label="Save opportunity">
+                <span aria-hidden="true">☆</span> Save
+            </button>
+        </form>
+    </div>
+</article>

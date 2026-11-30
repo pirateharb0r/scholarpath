@@ -1,0 +1,39 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3 class="footer-title">ScholarPath</h3>
+                <p class="footer-text">Helping students discover educational opportunities worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('main.index') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('opportunities.list_opportunities') }}">Browse Opportunities</a></li>
+                    <li><a href="{{ url_for('deadlines.deadline_tracker') }}">Deadline Tracker</a></li>
+                    <li><a href="{{ url_for('saved.saved_opportunities') }}">Saved Opportunities</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('opportunities.list_opportunities', category='scholarship') }}">Scholarships</a></li>
+                    <li><a href="{{ url_for('opportunities.list_opportunities', category='competition') }}">Competitions</a></li>
+                    <li><a href="{{ url_for('opportunities.list_opportunities', category='exchange') }}">Exchange Programs</a></li>
+                    <li><a href="{{ url_for('opportunities.list_opportunities', category='summer') }}">Summer Programs</a></li>
+                    <li><a href="{{ url_for('opportunities.list_opportunities', category='course') }}">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Disclaimer</h3>
+                <p class="footer-text disclaimer">
+                    All opportunities shown are sample data for demonstration purposes only.
+                    Verify details on official websites before applying.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ScholarPath. Built for educational purposes.</p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Opportunities - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Discover Opportunities</h1>
+        <p class="page-subtitle">Search and filter educational opportunities worldwide</p>
+    </header>
+
+    <div class="opportunities-layout">
+        <!-- Filter Sidebar -->
+        {% include 'partials/_filter_sidebar.html' %}
+
+        <!-- Results -->
+        <div class="results">
+            <div class="results-header">
+                <p class="results-count">
+                    {{ opportunities|length }} opportunity{% if opportunities|length != 1 %}s{% endif %} found
+                </p>
+                {% if filters.q or filters.category or filters.grade or filters.country or filters.deadline_before %}
+                    <div class="active-filters">
+                        {% if filters.q %}
+                            <span class="filter-tag">
+                                Keyword: "{{ filters.q }}"
+                            </span>
+                        {% endif %}
+                        {% if filters.category %}
+                            <span class="filter-tag">
+                                Category: {{ get_category_display(filters.category) }}
+                            </span>
+                        {% endif %}
+                        {% if filters.grade %}
+                            <span class="filter-tag">
+                                Grade: {{ filters.grade }}
+                            </span>
+                        {% endif %}
+                        {% if filters.country %}
+                            <span class="filter-tag">
+                                Country: {{ filters.country }}
+                            </span>
+                        {% endif %}
+                        {% if filters.deadline_before %}
+                            <span class="filter-tag">
+                                Deadline before: {{ filters.deadline_before }}
+                            </span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if opportunities %}
+                <div class="opportunity-grid">
+                    {% for opportunity in opportunities %}
+                        {% include 'partials/_opportunity_card.html' %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="saved-empty">
+                    <div class="saved-empty-icon">🔍</div>
+                    <h3 class="saved-empty-title">No opportunities found</h3>
+                    <p class="saved-empty-text">Try adjusting your filters or search terms.</p>
+                    <a href="{{ url_for('opportunities.list_opportunities') }}" class="btn btn-primary">Clear All Filters</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

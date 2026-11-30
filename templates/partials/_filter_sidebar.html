@@ -1,0 +1,52 @@
+<aside class="filter-sidebar">
+    <form action="{{ url_for('opportunities.list_opportunities') }}" method="GET" class="filter-form">
+        <h3 class="filter-title">Filters</h3>
+
+        <div class="filter-group">
+            <label for="q" class="filter-label">Keyword Search</label>
+            <input type="text" id="q" name="q" class="filter-input" placeholder="Search titles, descriptions..." value="{{ filters.q }}">
+        </div>
+
+        <div class="filter-group">
+            <label for="category" class="filter-label">Category</label>
+            <select id="category" name="category" class="filter-select">
+                <option value="">All Categories</option>
+                {% for cat in filter_values.categories %}
+                    <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>
+                        {{ get_category_display(cat) }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="grade" class="filter-label">Grade Level</label>
+            <select id="grade" name="grade" class="filter-select">
+                <option value="">All Grades</option>
+                {% for grd in filter_values.grades %}
+                    <option value="{{ grd }}" {% if filters.grade == grd %}selected{% endif %}>{{ grd }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="country" class="filter-label">Country</label>
+            <select id="country" name="country" class="filter-select">
+                <option value="">All Countries</option>
+                {% for ctr in filter_values.countries %}
+                    <option value="{{ ctr }}" {% if filters.country == ctr %}selected{% endif %}>{{ ctr }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="deadline_before" class="filter-label">Deadline Before</label>
+            <input type="date" id="deadline_before" name="deadline_before" class="filter-input" value="{{ filters.deadline_before }}">
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="btn btn-outline btn-block">Clear Filters</a>
+        </div>
+    </form>
+</aside>

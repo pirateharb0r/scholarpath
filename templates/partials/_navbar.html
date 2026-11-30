@@ -1,0 +1,32 @@
+<header class="navbar">
+    <div class="container navbar-inner">
+        <a href="{{ url_for('main.index') }}" class="navbar-brand">
+            <span class="navbar-logo">ScholarPath</span>
+        </a>
+
+        <nav class="navbar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('opportunities.list_opportunities') }}" class="nav-link {% if request.endpoint == 'opportunities.list_opportunities' %}active{% endif %}">Opportunities</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('deadlines.deadline_tracker') }}" class="nav-link {% if request.endpoint == 'deadlines.deadline_tracker' %}active{% endif %}">Deadlines</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('saved.saved_opportunities') }}" class="nav-link {% if request.endpoint == 'saved.saved_opportunities' %}active{% endif %}">Saved</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="navbar-actions">
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="btn btn-primary">Find Opportunities</a>
+        </div>
+
+        <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="hamburger"></span>
+        </button>
+    </div>
+</header>

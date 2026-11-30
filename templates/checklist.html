@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Checklist: {{ opportunity.title }} - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="checklist-header">
+        <div>
+            <a href="{{ url_for('opportunities.opportunity_detail', opportunity_id=opportunity.id) }}" class="checklist-back-link">
+                <span aria-hidden="true">←</span> Back to Opportunity
+            </a>
+            <h1 class="page-title" style="margin-top: var(--space-sm);">{{ opportunity.title }}</h1>
+            <p class="page-subtitle">Application Checklist</p>
+        </div>
+    </header>
+
+    <!-- Add Task Form -->
+    <form action="{{ url_for('checklist.add_checklist_item', opportunity_id=opportunity.id) }}" method="POST" class="checklist-form">
+        <h3 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-md);">Add New Task</h3>
+        <div class="form-group">
+            <label for="task_description" class="form-label">Task Description</label>
+            <input type="text" id="task_description" name="task_description" class="form-input" placeholder="e.g., Request transcript, Write personal statement, Get recommendation letter" maxlength="300" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+
+    <!-- Checklist Items -->
+    {% if items %}
+        <div class="checklist-items">
+            {% for item in items %}
+                <article class="checklist-item {% if item.is_completed %}completed{% endif %}">
+                    <form action="{{ url_for('checklist.toggle_checklist_item', opportunity_id=opportunity.id, item_id=item.id) }}" method="POST" style="display: flex; align-items: center; width: 100%;">
+                        <input type="checkbox" class="item-checkbox" {% if item.is_completed %}checked{% endif %} onchange="this.form.submit()">
+                        <span class="item-text">{{ item.task_description }}</span>
+                        <form action="{{ url_for('checklist.delete_checklist_item', opportunity_id=opportunity.id, item_id=item.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="item-delete" aria-label="Delete task" onclick="return confirm('Delete this task?')">
+                                <span aria-hidden="true">✕</span>
+                            </button>
+                        </form>
+                    </form>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding: var(--space-md); background-color: var(--color-bg); border-radius: var(--radius-md); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+            <strong>Progress:</strong>
+            {% set completed_count = items|selectattr('is_completed')|list|length %}
+            {{ completed_count }} of {{ items|length }} tasks completed
+        </div>
+    {% else %}
+        <div class="saved-empty">
+            <div class="saved-empty-icon">📝</div>
+            <h3 class="saved-empty-title">No tasks yet</h3>
+            <p class="saved-empty-text">Add tasks above to build your application checklist.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

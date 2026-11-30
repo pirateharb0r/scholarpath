@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Deadline Tracker - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Deadline Tracker</h1>
+        <p class="page-subtitle">Track upcoming application deadlines</p>
+    </header>
+
+    <p style="margin-bottom: var(--space-xl); color: var(--color-text-secondary);">
+        Opportunities are grouped by urgency. Due today and urgent deadlines are highlighted.
+    </p>
+
+    {% if due_today %}
+        <section class="deadlines-section">
+            <h2 class="deadlines-section-title">
+                Due Today
+                <span class="deadlines-count">{{ due_today|length }} opportunity{% if due_today|length != 1 %}s{% endif %}</span>
+            </h2>
+            <div class="opportunity-grid">
+                {% for opportunity in due_today %}
+                    {% include 'partials/_opportunity_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if urgent %}
+        <section class="deadlines-section">
+            <h2 class="deadlines-section-title">
+                Urgent (Within 7 Days)
+                <span class="deadlines-count">{{ urgent|length }} opportunity{% if urgent|length != 1 %}s{% endif %}</span>
+            </h2>
+            <div class="opportunity-grid">
+                {% for opportunity in urgent %}
+                    {% include 'partials/_opportunity_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if soon %}
+        <section class="deadlines-section">
+            <h2 class="deadlines-section-title">
+                This Month
+                <span class="deadlines-count">{{ soon|length }} opportunity{% if soon|length != 1 %}s{% endif %}</span>
+            </h2>
+            <div class="opportunity-grid">
+                {% for opportunity in soon %}
+                    {% include 'partials/_opportunity_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if later %}
+        <section class="deadlines-section">
+            <h2 class="deadlines-section-title">
+                Later
+                <span class="deadlines-count">{{ later|length }} opportunity{% if later|length != 1 %}s{% endif %}</span>
+            </h2>
+            <div class="opportunity-grid">
+                {% for opportunity in later %}
+                    {% include 'partials/_opportunity_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if not due_today and not urgent and not soon and not later %}
+        <div class="saved-empty">
+            <div class="saved-empty-icon">📅</div>
+            <h3 class="saved-empty-title">No upcoming deadlines</h3>
+            <p class="saved-empty-text">All opportunities have expired or there are no opportunities in the database.</p>
+            <a href="{{ url_for('opportunities.list_opportunities') }}" class="btn btn-primary">Browse Opportunities</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
