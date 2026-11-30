@@ -92,6 +92,16 @@ def create_app(config_name=None):
         from init_db import seed_sample_data
         seed_sample_data(app)
         print('Sample data seeded.')
+    @app.cli.command('setup-db')
+    def setup_db_command():
+    	from init_db import init_db, seed_sample_data
+    	from utils.real_opportunities import add_real_opportunities
+
+    	init_db(app)
+    	seed_sample_data(app)
+    	add_real_opportunities(app)
+
+    	print('ScholarPath database setup complete.')
 
     return app
 
