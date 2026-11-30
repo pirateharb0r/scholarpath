@@ -1,31 +1,41 @@
+
 {% extends 'base.html' %}
 
 {% block title %}{{ opportunity.title }} - {{ app_name }}{% endblock %}
 
 {% block content %}
 <div class="container">
+
     <header class="detail-header">
         <div class="card-header">
-            <span class="category-badge category-{{ opportunity.category }}">{{ get_category_display(opportunity.category) }}</span>
+            <span class="category-badge category-{{ opportunity.category }}">
+                {{ get_category_display(opportunity.category) }}
+            </span>
+
             {% if opportunity.is_featured %}
                 <span class="featured-badge">Featured</span>
             {% endif %}
         </div>
+
         <h1 class="detail-title">{{ opportunity.title }}</h1>
+
         <div class="detail-meta">
             <span class="detail-meta-item">
-                <span aria-hidden="true">📍</span> {{ opportunity.country }}
+                {{ opportunity.country }}
             </span>
+
             <span class="detail-meta-item">
-                <span aria-hidden="true">🎓</span> Grades: {{ opportunity.eligible_grades }}
+                Grades: {{ opportunity.eligible_grades }}
             </span>
+
             <span class="detail-meta-item">
-                <span aria-hidden="true">📅</span> Deadline: {{ format_date(opportunity.deadline) }}
+                Deadline: {{ format_date(opportunity.deadline) }}
             </span>
         </div>
     </header>
 
     <div class="detail-content">
+
         <section class="detail-section">
             <h2 class="detail-section-title">Description</h2>
             <div class="detail-text">{{ opportunity.description }}</div>
@@ -42,42 +52,93 @@
         </section>
 
         <section class="detail-section">
-    {% if opportunity.is_sample %}
-        <h2 class="detail-section-title">Sample Opportunity</h2>
-        <p>This is fictional demonstration data. It is not a real or verified opportunity, and applications are not available.</p>
-    {% else %}
-        <h2 class="detail-section-title">Official Application Link</h2>
-        <a href="{{ opportunity.official_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary official-link">
-            Apply on Official Website
-        </a>
-        <p>Always verify the details on the official website before applying.</p>
-    {% endif %}
-</section>
-            <p style="margin-top: var(--space-md); font-size: var(--font-size-sm); color: var(--color-text-muted);">
-                This link opens in a new tab. Always verify details on the official website before applying.
-            </p>
+            <h2 class="detail-section-title">Opportunity Source</h2>
+
+            {% if opportunity.is_sample %}
+                <p>This is fictional demonstration data. It is not a real or verified opportunity.</p>
+                <p>Applications are not available.</p>
+
+            {% else %}
+
+                {% if opportunity.organization %}
+                    <p>
+                        <strong>Organization:</strong>
+                        {{ opportunity.organization }}
+                    </p>
+                {% endif %}
+
+                {% if opportunity.is_verified %}
+                    <p><strong>Status:</strong> Verified</p>
+
+                    {% if opportunity.last_verified %}
+                        <p>
+                            <strong>Last verified:</strong>
+                            {{ format_date(opportunity.last_verified) }}
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <p><strong>Status:</strong> Not yet verified</p>
+                {% endif %}
+
+                {% if opportunity.source_url %}
+                    <p>
+                        <a href="{{ opportunity.source_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View Official Source
+                        </a>
+                    </p>
+                {% endif %}
+
+                {% if opportunity.official_link %}
+                    <a href="{{ opportunity.official_link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary official-link">
+                        Visit Application Page
+                    </a>
+                {% else %}
+                    <p>No confirmed application link is currently available.</p>
+                {% endif %}
+
+            {% endif %}
         </section>
+
     </div>
 
-    <div class="detail-section" style="border-top: 1px solid var(--color-border-light); padding-top: var(--space-xl);">
+    <div class="detail-section"
+         style="border-top: 1px solid var(--color-border-light); padding-top: var(--space-xl);">
+
         <div class="detail-actions">
-            <form action="{{ url_for('saved.save_opportunity', opportunity_id=opportunity.id) }}" method="POST">
+            <form action="{{ url_for('saved.save_opportunity', opportunity_id=opportunity.id) }}"
+                  method="POST">
                 <button type="submit" class="btn btn-save">
-                    <span aria-hidden="true">☆</span> Save Opportunity
+                    Save Opportunity
                 </button>
             </form>
-            <a href="{{ url_for('checklist.view_checklist', opportunity_id=opportunity.id) }}" class="btn btn-outline">
+
+            <a href="{{ url_for('checklist.view_checklist', opportunity_id=opportunity.id) }}"
+               class="btn btn-outline">
                 View Checklist
             </a>
         </div>
     </div>
 
-    <div style="margin-top: var(--space-xl); padding: var(--space-lg); background-color: var(--color-bg); border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
-        <p style="font-size: var(--font-size-sm); color: var(--color-text-muted);">
-            <strong>Disclaimer:</strong> This opportunity is sample data for demonstration purposes only.
-            Verify all details, deadlines, and requirements on the official website before applying.
-            ScholarPath is not affiliated with the organizations offering these opportunities.
+    <div style="margin-top: var(--space-xl);
+                padding: var(--space-lg);
+                background-color: var(--color-bg);
+                border-radius: var(--radius-lg);
+                border: 1px solid var(--color-border);">
+
+        <p style="font-size: var(--font-size-sm);
+                  color: var(--color-text-muted);">
+            <strong>Disclaimer:</strong>
+            Always confirm eligibility, deadlines, and application
+            instructions with the offering organization.
+            ScholarPath is not affiliated with the organizations
+            offering these opportunities.
         </p>
     </div>
+
 </div>
 {% endblock %}
