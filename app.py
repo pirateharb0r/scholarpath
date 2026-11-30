@@ -8,7 +8,7 @@ from utils.helpers import get_category_display, format_date, get_deadline_status
 
 def create_app(config_name=None):
     """Application factory pattern for creating Flask app.
-
+    yes
     Args:
         config_name: Configuration environment name ('development', 'production', 'testing').
                      Defaults to 'development' or FLASK_ENV environment variable.
